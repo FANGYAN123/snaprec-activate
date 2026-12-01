@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SnapRec – Privacy Policy</title>
+    <meta
+      name="description"
+      content="Privacy policy for the SnapRec Chrome extension: screenshots and recordings never leave your device. Only the license key is sent to the payment provider to verify a subscription."
+    />
+    <meta name="robots" content="index, follow" />
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --text: #1b1d21;
+        --soft: #6b7078;
+        --line: rgba(0, 0, 0, 0.1);
+        --accent: #185fa5;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.7 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px 80px; }
+      header.top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 28px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--accent);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 14px;
+      }
+      h1 { font-size: 26px; line-height: 1.3; margin: 8px 0 6px; }
+      .meta { color: var(--soft); font-size: 14px; margin-bottom: 26px; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 26px 28px;
+      }
+      h2 { font-size: 17px; margin: 26px 0 8px; }
+      h2:first-of-type { margin-top: 0; }
+      p, li { font-size: 15px; }
+      ul { padding-left: 20px; }
+      li { margin: 6px 0; }
+      code {
+        background: #eef1f5;
+        padding: 1px 5px;
+        border-radius: 5px;
+        font-size: 13px;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; }
+      th, td {
+        text-align: left;
+        font-size: 14px;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th { color: var(--soft); font-weight: 500; }
+      .note {
+        background: #eef6ff;
+        border-left: 3px solid var(--accent);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 14px;
+        margin: 14px 0;
+      }
+      footer {
+        margin-top: 28px;
+        color: var(--soft);
+        font-size: 13px;
+        text-align: center;
+      }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./"><span class="mark">▣</span><span>SnapRec</span></a>
+        <a href="./">Back to home</a>
+      </header>
+
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: 14 November 2026 · Applies to the SnapRec browser extension and this website.</p>
+
+      <div class="card">
+        <div class="note">
+          <b>Short version:</b> SnapRec takes screenshots and recordings entirely on your own computer.
+          Those files are never uploaded. The only thing that ever leaves your browser is your license key,
+          which is sent to our payment provider to check whether your subscription is active.
+        </div>
+
+        <h2>1. What SnapRec does not collect</h2>
+        <ul>
+          <li>We do not collect, see, store or transmit your screenshots, screen recordings, audio, page content, URLs, or browsing history.</li>
+          <li>There is no analytics, no telemetry, no crash reporting, no advertising identifier, and no user account.</li>
+          <li>Captured images and videos are written straight to your local Downloads folder by the browser. They never pass through a server.</li>
+        </ul>
+
+        <h2>2. What is stored on your device</h2>
+        <table>
+          <tr><th>Data</th><th>Where</th><th>Why</th></tr>
+          <tr>
+            <td>Preferences (record with audio on/off, last used mode)</td>
+            <td><code>chrome.storage.local</code></td>
+            <td>So the extension remembers your settings between sessions</td>
+          </tr>
+          <tr>
+            <td>License key and its validation result (status, timestamp)</td>
+            <td><code>chrome.storage.local</code></td>
+            <td>So Pro features keep working offline for a grace period instead of failing on every launch</td>
+          </tr>
+        </table>
+        <p>
+          This data stays inside your browser profile. It is not synced to any server, and it is removed
+          when you uninstall the extension.
+        </p>
+
+        <h2>3. The one network request we make</h2>
+        <p>
+          If you activate a Pro license, the extension sends your <b>license key</b> to
+          <a href="https://www.dodopayments.com" rel="noopener">Dodo Payments</a>
+          (<code>live.dodopayments.com/licenses/validate</code>) to ask one question: is this subscription
+          still active? The request contains the license key only — no page content, no screenshots, no
+          device fingerprint. This happens when you activate a key, and at most once every 12 hours when
+          you open the extension popup.
+        </p>
+        <p>
+          Dodo Payments acts as the Merchant of Record for purchases and processes payment and billing data
+          under its own privacy policy. We never receive or store your card details. Purchase emails are sent
+          by Dodo Payments and include your license key.
+        </p>
+        <p>
+          If the request cannot be completed (you are offline, or the service is unreachable), the extension
+          keeps working for a 7-day grace period, then falls back to the free plan.
+        </p>
+
+        <h2>4. Permissions and why each one is needed</h2>
+        <ul>
+          <li><b>activeTab</b> — read the page you are looking at, only after you click the extension icon, so it can be captured.</li>
+          <li><b>scripting</b> — inject the selection overlay and the scroll controller into that tab.</li>
+          <li><b>tabCapture</b> — record the current tab when you press Record.</li>
+          <li><b>offscreen</b> — run the image stitching and video encoder in a hidden document, because a background service worker has no canvas or media APIs.</li>
+          <li><b>downloads</b> — save the finished screenshot or recording to your Downloads folder.</li>
+          <li><b>storage</b> — remember preferences and the license key locally.</li>
+          <li><b>host permission for dodopayments.com</b> — call the license validation endpoint described above.</li>
+        </ul>
+        <p>None of these permissions are used to read data for any purpose other than the feature you invoked.</p>
+
+        <h2>5. Data sharing and selling</h2>
+        <p>
+          We do not sell, rent or share personal data. There is no third-party code in the extension, no
+          remote scripts, and no advertising SDKs. The only external service involved is the payment
+          provider, and only for the license check described above.
+        </p>
+
+        <h2>6. Children</h2>
+        <p>SnapRec is not directed to children under 13 and does not knowingly collect data from them.</p>
+
+        <h2>7. Your rights and choices</h2>
+        <ul>
+          <li><b>Delete locally stored data:</b> open the extension, choose “Deactivate this device”, or uninstall the extension.</li>
+          <li><b>Stop the license check:</b> uninstalling the extension ends all network requests immediately.</li>
+          <li><b>Access, correct or delete billing data:</b> contact Dodo Payments, or email us and we will forward the request.</li>
+          <li>If you are in the EEA/UK or California, you have rights to access, correct, delete, restrict and port your data. We will honour those requests for any data we control.</li>
+        </ul>
+
+        <h2>8. Security</h2>
+        <p>
+          All network traffic uses HTTPS. Because capture data never leaves your machine, the most sensitive
+          data this extension handles is a license key. Should a data incident ever affect users, we will
+          disclose it on this page.
+        </p>
+
+        <h2>9. Changes to this policy</h2>
+        <p>
+          If the policy changes materially, the “last updated” date above changes and the new version is
+          published on this page before it takes effect.
+        </p>
+
+        <h2>10. Contact</h2>
+        <p>
+          Privacy questions or data requests:
+          <b><a href="mailto:865835961@qq.com">865835961@qq.com</a></b><br />
+          Sold by: <b>SnapRec</b> (individual developer) · Payments: Dodo Payments.
+        </p>
+      </div>
+
+      <footer>
+        © 2026 SnapRec · <a href="./">Home</a> · <a href="./#policies">Terms &amp; Refunds</a>
+      </footer>
+    </div>
+  </body>
+</html>
